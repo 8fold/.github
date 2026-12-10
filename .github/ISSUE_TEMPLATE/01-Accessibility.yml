@@ -1,5 +1,6 @@
 name: Accessibility
-description: Accessibility barriers in otherwise working functionality
+description: A barrier for constrained users — assistive technologies, low-performing devices, WCAG gaps
+labels: ["security/accessibility"]
 body:
   - type: textarea
     id: barrier
@@ -32,4 +33,3 @@ body:
     attributes:
       label: Related
       description: Relevant issues, PRs, or prerequisites.
-labels: ["security/accessibility"]
