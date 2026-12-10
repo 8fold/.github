@@ -1,0 +1,48 @@
+name: Feature request
+description: A capability is missing or could be improved
+body:
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact category
+      description: The triage protocol's qualitative impact. Adopted or mandated by maintainer policy, or requested without adoption yet?
+      multiple: false
+      options:
+        - Adopted or mandated by maintainer policy (new-by-policy)
+        - Requested, not yet adopted (new-user-request)
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: Requested capability
+      description: Describe the proposed outcome, not just an implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Need and impact
+      description: What becomes possible or less costly, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Existing ways to achieve the outcome and their trade-offs.
+  - type: textarea
+    id: policy
+    attributes:
+      label: Policy status
+      description: Is this an outside request, a recorded maintainer policy proposal/adoption, or an external requirement? Link the evidence; authorship alone does not establish policy. N/A if not yet established.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable outcomes that establish success.
+  - type: textarea
+    id: related
+    attributes:
+      label: Related and out of scope
+      description: Dependencies, related issues, and work deliberately excluded.
