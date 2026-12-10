@@ -1,5 +1,5 @@
 name: Accessibility
-description: A barrier for constrained users — assistive technologies, low-performing devices, WCAG gaps
+description: A friction for users assistive technologies, low-performing devices, or experiencing WCAG gaps
 labels: ["security/accessibility"]
 body:
   - type: textarea
