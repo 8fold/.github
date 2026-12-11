@@ -33,7 +33,7 @@ jobs:
           # Fetch all active (non-archived, non-disabled) repos
           REPOS=$(gh api "orgs/$ORG_NAME/repos?per_page=100" --paginate --jq '.[] | select(.archived == false and .disabled == false) | .name')
 
-          FILES_TO_SYNC=("docs/issue-triage.md" "docs/versioning-base.md")
+          FILES_TO_SYNC=("docs/issue-triage.md" "docs/versioning-base.md" "docs/queue-of-record.md")
 
           for repo in $REPOS; do
             echo "=========================================="
