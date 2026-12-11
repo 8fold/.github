@@ -33,16 +33,16 @@ jobs:
           # Fetch all active (non-archived, non-disabled) repos
           REPOS=$(gh api "orgs/$ORG_NAME/repos?per_page=100" --paginate --jq '.[] | select(.archived == false and .disabled == false) | .name')
 
-          FILES_TO_SYNC=("docs/issue-triage.md" "docs/versioning.md")
+          FILES_TO_SYNC=("docs/issue-triage.md" "docs/versioning-base.md")
 
           for repo in $REPOS; do
             echo "=========================================="
             echo "Processing repository: $repo"
             echo "=========================================="
 
-            # 1. Sync Labels from 8fold/repo-skeleton (--force overwrites defaults/conflicts)
-            if gh label clone 8fold/repo-skeleton --repo "$ORG_NAME/$repo" --force > /dev/null 2>&1; then
-              echo "  ✓ Synced labels from 8fold/repo-skeleton to $ORG_NAME/$repo"
+            # 1. Sync Labels from 8fold/.github (--force overwrites defaults/conflicts)
+            if gh label clone 8fold/.github --repo "$ORG_NAME/$repo" --force > /dev/null 2>&1; then
+              echo "  ✓ Synced labels from 8fold/.github to $ORG_NAME/$repo"
             else
               echo "  ::warning:: Failed to sync labels to $repo"
             fi
