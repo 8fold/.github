@@ -34,6 +34,8 @@ Replace `main` when the pull request targets another branch. Do not rewrite push
 
 The caller references the reusable workflow at `@main`, so improvements to the central workflow reach adopters without editing each caller. Changes to the caller's triggers or permissions still require an explicit repository change.
 
+Fetching the target branch in a private repository uses the caller's existing `github.token` through GitHub CLI's credential helper. The workflow requires only `contents: read`; no additional secret or long-lived credential is needed.
+
 The check is intentionally separate from the existing issue-template and documentation sync workflows. Those workflows commit directly to every active repository, which bypasses per-repository review and can create independent histories in split mirrors (8fold/efqs-mono#295). Workflow files also require distinct write permission.
 
 If automated distribution becomes necessary, use an allowlist and open pull requests in the selected repositories. Do not add workflow writes to the direct-commit sync jobs.
