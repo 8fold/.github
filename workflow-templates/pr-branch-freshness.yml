@@ -1,3 +1,5 @@
+# Installation and limitations:
+# https://github.com/8fold/.github/blob/main/docs/pr-branch-freshness.md
 name: PR branch freshness
 
 on:
