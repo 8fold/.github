@@ -1,0 +1,13 @@
+name: PR branch freshness
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Branch freshness
+    uses: 8fold/.github/.github/workflows/pr-branch-freshness.yml@main

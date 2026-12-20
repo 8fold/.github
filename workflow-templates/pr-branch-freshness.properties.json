@@ -1,0 +1,9 @@
+{
+  "name": "PR branch freshness",
+  "description": "Check that a pull request source branch contains the current target branch. This is a signal, not merge enforcement on GitHub Free private repositories.",
+  "iconName": "git-pull-request",
+  "categories": [
+    "Continuous integration",
+    "Automation"
+  ]
+}

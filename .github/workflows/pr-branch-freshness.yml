@@ -1,0 +1,36 @@
+name: PR branch freshness
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Source branch contains target branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request head
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch current target branch
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+
+      - name: Check target ancestry
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git merge-base --is-ancestor "origin/${BASE_REF}" "${HEAD_SHA}"; then
+            echo "The pull request branch contains origin/${BASE_REF}."
+          else
+            echo "::error::The pull request branch is behind origin/${BASE_REF}. Update the branch from the target and push again."
+            exit 1
+          fi
