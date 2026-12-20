@@ -47,6 +47,15 @@ jobs:
               echo "  ::warning:: Failed to sync labels to $repo"
             fi
 
+            # Split mirrors receive documentation through efqs-mono publication.
+            # Direct commits here diverge their histories from computed splits.
+            case "$repo" in
+              efqs-agents | php-efqs-contracts | php-efqs-rules)
+                echo "  ↳ Skipping shared documentation sync for split mirror"
+                continue
+                ;;
+            esac
+
             # 2. Sync Shared Documentation Files
             for file_path in "${FILES_TO_SYNC[@]}"; do
               if [ -f "$file_path" ]; then
