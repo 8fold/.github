@@ -1,0 +1,15 @@
+# Installation and limitations:
+# https://github.com/8fold/.github/blob/main/docs/pr-branch-freshness.md
+name: PR branch freshness
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Branch freshness
+    uses: 8fold/.github/.github/workflows/pr-branch-freshness.yml@main
